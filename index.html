@@ -105,6 +105,10 @@ nav button.on{background:var(--soft);color:var(--main)}
   textarea{min-height:45px}
   .dot{width:14px;height:14px;border:0}
 }
+.langs{display:flex;gap:8px;justify-content:center}
+.langs button{flex:1;border:2px solid transparent;padding:8px 4px}
+.langs button.on{border-color:var(--main)}
+[dir=ltr] .dayname{width:84px!important}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -153,6 +157,27 @@ const THEMES = {rose:['وردي ناعم وذهبي','#b76e79','#fdf4f4'],lavend
 const TABS = {today:['🌷','اليوم'],week:['🗓️','الأسبوع'],month:['🌙','الشهر'],budget:['👛','الميزانية'],more:['✨','المزيد']};
 const DATA_KEY = 'planner-data-v1', AUTH_KEY = 'planner-auth-v1';
 
+/* ---------- اللغات ---------- */
+const LANGS = {ar:'العربية', fr:'Français', en:'English'};
+const I18N = {"مخططي اليومي": ["Mon planner quotidien", "My daily planner"], "مخططي": ["Mon planner", "My planner"], "مخطط {name}": ["Planner de {name}", "{name}'s planner"], "الإعدادات": ["Réglages", "Settings"], "قفل": ["Verrouiller", "Lock"], "اللغة": ["Langue", "Language"], "اليوم": ["Aujourd’hui", "Today"], "الأسبوع": ["Semaine", "Week"], "الشهر": ["Mois", "Month"], "الميزانية": ["Budget", "Budget"], "المزيد": ["Plus", "More"], "السبت": ["Samedi", "Saturday"], "الأحد": ["Dimanche", "Sunday"], "الاثنين": ["Lundi", "Monday"], "الثلاثاء": ["Mardi", "Tuesday"], "الأربعاء": ["Mercredi", "Wednesday"], "الخميس": ["Jeudi", "Thursday"], "الجمعة": ["Vendredi", "Friday"], "🍽️ طعام": ["🍽️ Alimentation", "🍽️ Food"], "🚌 مواصلات": ["🚌 Transport", "🚌 Transport"], "🎬 ترفيه": ["🎬 Loisirs", "🎬 Fun"], "🛍️ تسوق": ["🛍️ Shopping", "🛍️ Shopping"], "🧾 فواتير": ["🧾 Factures", "🧾 Bills"], "✨ أخرى": ["✨ Autres", "✨ Other"], "وردي ناعم وذهبي": ["Or rose", "Rose gold"], "لافندر باستيل": ["Lavande pastel", "Soft lavender"], "بيج وترابي": ["Beige terracotta", "Warm beige"], "أخضر ميرمية": ["Vert sauge", "Sage green"], "سماوي هادئ": ["Bleu ciel", "Calm sky"], "خوخي مشرق": ["Pêche", "Peach"], "توتي فاخر": ["Framboise", "Berry"], "نعناعي منعش": ["Menthe", "Fresh mint"], "موكا وكريمة": ["Moka crème", "Mocha cream"], "ليلي أنيق": ["Nuit élégante", "Elegant night"], "كحلي وذهبي": ["Marine et or", "Navy and gold"], "مرجاني مشرق": ["Corail", "Coral"], "⚠️ تعذّر الحفظ: التخزين ممتلئ أو محظور في المتصفح": ["⚠️ Enregistrement impossible : stockage plein ou bloqué", "⚠️ Could not save: storage is full or blocked"], "حذف": ["Supprimer", "Delete"], "＋ إضافة": ["＋ Ajouter", "＋ Add"], "السابق": ["Précédent", "Previous"], "التالي": ["Suivant", "Next"], "القائمة فارغة، أضيفي أول عنصر 🌸": ["La liste est vide, ajoutez un élément 🌸", "The list is empty, add your first item 🌸"], "ص": ["AM", "AM"], "م": ["PM", "PM"], "الساعة {h}": ["Heure {h}", "Hour {h}"], " · اليوم": [" · Aujourd’hui", " · Today"], "✅ مهام اليوم": ["✅ Tâches du jour", "✅ Today's tasks"], "عادي": ["Normal", "Normal"], "مهم": ["Important", "Important"], "عاجل": ["Urgent", "Urgent"], "الأهمية: {p}": ["Priorité : {p}", "Priority: {p}"], "لا مهام بعد": ["Aucune tâche", "No tasks yet"], "مهمة جديدة…": ["Nouvelle tâche…", "New task…"], "اضغطي النقطة لتغيير الأهمية: ذهبي عادي · وردي مهم · أحمر عاجل": ["Touchez le point : or normal · rose important · rouge urgent", "Tap the dot: gold normal · pink important · red urgent"], "⏰ جدول الساعات": ["⏰ Emploi du temps", "⏰ Hourly schedule"], "😴 تتبع النوم": ["😴 Sommeil", "😴 Sleep tracker"], "وقت النوم": ["Coucher", "Bedtime"], "وقت الاستيقاظ": ["Réveil", "Wake-up time"], "🍓 وجبات اليوم": ["🍓 Repas du jour", "🍓 Today's meals"], "فطور": ["Petit-déjeuner", "Breakfast"], "غداء": ["Déjeuner", "Lunch"], "عشاء": ["Dîner", "Dinner"], "سناك": ["Collation", "Snack"], "💗 ممتنة اليوم لـ": ["💗 Gratitude du jour", "💗 Today I'm grateful for"], "امتنان {n}": ["Gratitude {n}", "Gratitude {n}"], "🖨️ طباعة أو حفظ كـ PDF": ["🖨️ Imprimer / PDF", "🖨️ Print or save as PDF"], "🛒 قائمة التسوق": ["🛒 Liste de courses", "🛒 Shopping list"], "غرض للشراء…": ["Article à acheter…", "Item to buy…"], "🪞 مراجعة الأسبوع": ["🪞 Bilan de la semaine", "🪞 Weekly review"], "🏆 أفضل إنجازات الأسبوع": ["🏆 Meilleures réussites", "🏆 Best wins"], "🧗 تحديات واجهتني": ["🧗 Défis rencontrés", "🧗 Challenges I faced"], "🌱 كيف سأطور من نفسي الأسبوع القادم": ["🌱 Comment progresser la semaine prochaine", "🌱 How I will grow next week"], "🥗 خطة الوجبات": ["🥗 Menu de la semaine", "🥗 Meal plan"], "غداء {d}": ["Déjeuner {d}", "Lunch {d}"], "عشاء {d}": ["Dîner {d}", "Dinner {d}"], "🏃‍♀️ تتبع الرياضة": ["🏃‍♀️ Sport", "🏃‍♀️ Workout tracker"], "التمرين / المدة": ["Exercice / durée", "Exercise / duration"], "🎯 تحدي الشهر": ["🎯 Défi du mois", "🎯 Monthly challenge"], "اسم التحدي، مثلاً: قراءة 10 صفحات": ["Nom du défi, ex. : lire 10 pages", "Challenge, e.g. read 10 pages"], "اضغطي على اليوم الذي أنجزتِه": ["Touchez les jours réussis", "Tap the days you completed"], "📝 مراجعة الشهر": ["📝 Bilan du mois", "📝 Monthly review"], "ملخص الشهر": ["Résumé du mois", "Month summary"], "أهم الدروس": ["Leçons apprises", "Key lessons"], "الأهداف المحققة": ["Objectifs atteints", "Goals achieved"], "🎂 المناسبات وأعياد الميلاد": ["🎂 Événements et anniversaires", "🎂 Events and birthdays"], "اليوم 🎉": ["Aujourd’hui 🎉", "Today 🎉"], "باقي {n} يوم": ["Dans {n} j", "{n} days left"], "انتهت": ["Passé", "Past"], " · سنوي": [" · Annuel", " · Yearly"], "لا مناسبات بعد": ["Aucun événement", "No events yet"], "المناسبة": ["Événement", "Event"], "التاريخ": ["Date", "Date"], "تتكرر كل سنة": ["Chaque année", "Repeats every year"], "🧾 الفواتير والأقساط": ["🧾 Factures et échéances", "🧾 Bills and instalments"], "الاستحقاق:": ["Échéance :", "Due:"], "⚠️ متأخرة": ["⚠️ En retard", "⚠️ Overdue"], "✅ مدفوعة": ["✅ Payée", "✅ Paid"], "⏳ غير مدفوعة": ["⏳ Non payée", "⏳ Unpaid"], "لا فواتير بعد": ["Aucune facture", "No bills yet"], "اسم الفاتورة": ["Nom de la facture", "Bill name"], "المبلغ": ["Montant", "Amount"], "تاريخ الاستحقاق": ["Date d’échéance", "Due date"], "المتبقي: {m}": ["Reste : {m}", "Remaining: {m}"], "✅ مسدد": ["✅ Réglée", "✅ Settled"], "⏳ غير مسدد": ["⏳ Non réglée", "⏳ Not settled"], "لا يوجد": ["Rien", "None"], "👛 فئات المصاريف": ["👛 Catégories", "👛 Expense categories"], "الحد الأقصى": ["Limite", "Limit"], "➕ مصروف جديد": ["➕ Nouvelle dépense", "➕ New expense"], "الفئة": ["Catégorie", "Category"], "ملاحظة (اختياري)": ["Note (facultatif)", "Note (optional)"], "مصاريف هذا الشهر": ["Dépenses du mois", "This month's expenses"], "لا مصاريف مسجلة": ["Aucune dépense", "No expenses yet"], "🐷 هدف الادخار": ["🐷 Objectif d’épargne", "🐷 Savings goal"], "اسم الهدف": ["Nom de l’objectif", "Goal name"], "المبلغ المطلوب": ["Montant visé", "Target amount"], "المدخر حالياً": ["Déjà épargné", "Saved so far"], "🤝 الديون والمدفوعات": ["🤝 Dettes et paiements", "🤝 Debts and payments"], "ديون لي": ["On me doit", "Owed to me"], "ديون عليّ": ["Je dois", "I owe"], "تسجيل دين": ["Ajouter une dette", "Add a debt"], "نوع الدين": ["Type de dette", "Debt type"], "دين لي": ["On me doit", "Owed to me"], "دين عليّ": ["Je dois", "I owe"], "الاسم": ["Nom", "Name"], "🌟 أهداف السنة": ["🌟 Objectifs de l’année", "🌟 Yearly goals"], "🧖‍♀️ العناية": ["🧖‍♀️ Soin de soi", "🧖‍♀️ Self-care"], "📚 قراءة ودراسة": ["📚 Lecture et études", "📚 Reading and study"], "💡 قوائم وأفكار": ["💡 Listes et idées", "💡 Lists and ideas"], "💾 النسخ الاحتياطي": ["💾 Sauvegarde", "💾 Backup"], "🌟 هدف جديد": ["🌟 Nouvel objectif", "🌟 New goal"], "هدف تحلمين بتحقيقه هذه السنة": ["Un objectif pour cette année", "A goal for this year"], "الإنجاز: {p}%": ["Progression : {p}%", "Progress: {p}%"], "خطوة صغيرة…": ["Petite étape…", "Small step…"], "خطوة جديدة للروتين…": ["Nouvelle étape…", "New routine step…"], "🧴 روتين البشرة والشعر": ["🧴 Peau et cheveux", "🧴 Skin and hair routine"], "علامات {d} — تبدأ من جديد كل يوم": ["{d} — remis à zéro chaque jour", "{d} — resets every day"], "☀️ صباحاً": ["☀️ Matin", "☀️ Morning"], "🌙 مساءً": ["🌙 Soir", "🌙 Evening"], "غسول الوجه": ["Nettoyant visage", "Face wash"], "مرطب": ["Hydratant", "Moisturiser"], "واقي الشمس": ["Crème solaire", "Sunscreen"], "إزالة المكياج": ["Démaquillage", "Remove make-up"], "غسول ومرطب": ["Nettoyant et hydratant", "Cleanse and moisturise"], "العناية بالشعر": ["Soin des cheveux", "Hair care"], "🌸 متتبع الدورة الشهرية": ["🌸 Suivi du cycle", "🌸 Period tracker"], "تاريخ بداية آخر دورة": ["Début des dernières règles", "Start of last period"], "طول الدورة المعتاد (بالأيام)": ["Durée habituelle du cycle (jours)", "Usual cycle length (days)"], "التاريخ تقديري فقط، ولا يُعتمد عليه لمنع الحمل أو للتشخيص.": ["Date estimée : ne pas l’utiliser pour la contraception ou un diagnostic.", "Estimate only: do not rely on it for contraception or diagnosis."], "📚 كتبي": ["📚 Mes livres", "📚 My books"], "الحالة": ["Statut", "Status"], "أرغب بقراءته": ["À lire", "Want to read"], "أقرأه": ["En cours", "Reading"], "مكتمل": ["Terminé", "Finished"], "التقدم %": ["Progrès %", "Progress %"], "التقدم بالمئة": ["Progrès en pourcentage", "Progress in percent"], "رفّ كتبكِ ينتظر أول كتاب": ["Ajoutez votre premier livre", "Add your first book"], "اسم الكتاب": ["Titre du livre", "Book title"], "🎓 جدول المراجعة والدراسة": ["🎓 Planning de révision", "🎓 Study schedule"], "لا مراجعات مجدولة": ["Aucune révision prévue", "Nothing scheduled"], "المادة": ["Matière", "Subject"], "الدرس / المطلوب": ["Leçon / travail", "Lesson / task"], "الوقت": ["Heure", "Time"], "🎁 الأمنيات": ["🎁 Souhaits", "🎁 Wishlist"], "🎬 أفلام ومسلسلات": ["🎬 Films et séries", "🎬 Movies and shows"], "💡 أفكار مشاريع": ["💡 Idées de projets", "💡 Project ideas"], "أضيفي هنا…": ["Ajouter ici…", "Add here…"], "بياناتكِ محفوظة في هذا المتصفح فقط. خذي نسخة احتياطية بانتظام، وقبل تغيير الهاتف.": ["Vos données restent dans ce navigateur. Sauvegardez-les régulièrement et avant de changer de téléphone.", "Your data is stored only in this browser. Back it up regularly and before changing phones."], "⬇️ تصدير بياناتي (حفظ نسخة احتياطية)": ["⬇️ Exporter mes données", "⬇️ Export my data"], "⬆️ استعادة البيانات": ["⬆️ Restaurer les données", "⬆️ Restore data"], "أدخلي الوقتين لحساب نومكِ": ["Saisissez les deux heures", "Enter both times"], "🌙 {h} ساعة و {m} دقيقة": ["🌙 {h} h {m} min", "🌙 {h} h {m} min"], "أيام التمرين: {n} / 7": ["Jours de sport : {n} / 7", "Workout days: {n} / 7"], "({done} من {total} يوماً)": ["({done} sur {total} jours)", "({done} of {total} days)"], "⚠️ تجاوزتِ الحد! ": ["⚠️ Limite dépassée ! ", "⚠️ Over the limit! "], "المصروف {m}": ["Dépensé {m}", "Spent {m}"], " من {m}": [" sur {m}", " of {m}"], " · المتبقي {m}": [" · reste {m}", " · {m} left"], " · لم يُحدد حد": [" · pas de limite", " · no limit set"], "مجموع الشهر: {m}": ["Total du mois : {m}", "Month total: {m}"], "🎉 مبروك! حققتِ هدفكِ": ["🎉 Bravo ! Objectif atteint", "🎉 Congratulations! Goal reached"], "حددي المبلغ المطلوب": ["Indiquez le montant visé", "Set a target amount"], "أدخلي تاريخ بداية آخر دورة": ["Saisissez la date des dernières règles", "Enter your last period date"], "أدخلي طول دورة بين 15 و 60 يوماً": ["Saisissez une durée entre 15 et 60 jours", "Enter a length from 15 to 60 days"], "تاريخ البداية لا يمكن أن يكون في المستقبل": ["La date ne peut pas être future", "The date cannot be in the future"], "الدورة القادمة تقريباً": ["Prochaines règles (estimation)", "Next period (estimate)"], "متوقعة اليوم": ["Prévues aujourd’hui", "Expected today"], "كان الموعد المتوقع بعد آخر تاريخ مسجل {d}. إن بدأت دورة جديدة فحدّثي التاريخ، وإن تأخرت فراجعي طبيبة.": ["La date attendue était le {d}. Mettez la date à jour si les règles ont commencé ; en cas de retard, consultez un médecin.", "The expected date was {d}. Update it if your period started; if it is late, see a doctor."], "إغلاق": ["Fermer", "Close"], "⚙️ الإعدادات": ["⚙️ Réglages", "⚙️ Settings"], "اسمكِ": ["Votre prénom", "Your name"], "رمز العملة": ["Devise", "Currency"], "🔑 تغيير رمز PIN": ["🔑 Changer le code PIN", "🔑 Change PIN"], "رمز التفعيل (License Key)": ["Clé d’activation", "License key"], "أهلاً بكِ في مخططكِ": ["Bienvenue dans votre planner", "Welcome to your planner"], "فعّلي نسختكِ وأنشئي رمزكِ السري": ["Activez votre copie et créez votre code secret", "Activate your copy and create your secret code"], "رمز PIN جديد (4 أرقام)": ["Nouveau PIN (4 chiffres)", "New PIN (4 digits)"], "تأكيد الرمز": ["Confirmer le code", "Confirm PIN"], "تفعيل ✨": ["Activer ✨", "Activate ✨"], "مرحباً بعودتكِ": ["Bon retour", "Welcome back"], "أدخلي رمز PIN الخاص بكِ": ["Saisissez votre code PIN", "Enter your PIN"], "دخول": ["Entrer", "Unlock"], "استعادة الدخول": ["Récupérer l’accès", "Recover access"], "أدخلي رمز التفعيل الذي استعملتِه، ثم رمزاً جديداً. بياناتكِ لن تُمسح.": ["Saisissez votre clé d’activation puis un nouveau code. Vos données sont conservées.", "Enter the license key you used, then a new PIN. Your data will be kept."], "رمز PIN جديد": ["Nouveau PIN", "New PIN"], "حفظ الرمز": ["Enregistrer le code", "Save PIN"], "نسيتِ الرمز؟": ["Code oublié ?", "Forgot PIN?"], "رجوع": ["Retour", "Back"], "رمز التفعيل غير صحيح": ["Clé d’activation incorrecte", "Invalid license key"], "الرمز يجب أن يكون 4 أرقام": ["Le code doit avoir 4 chiffres", "The PIN must be 4 digits"], "الرمزان غير متطابقين": ["Les codes ne correspondent pas", "The PINs do not match"], "تم التفعيل بنجاح 🎉": ["Activation réussie 🎉", "Activated successfully 🎉"], "انتظري {n} ثانية ثم حاولي": ["Réessayez dans {n} s", "Try again in {n} s"], "محاولات كثيرة، انتظري 30 ثانية": ["Trop d’essais, attendez 30 secondes", "Too many attempts, wait 30 seconds"], "الرمز غير صحيح": ["Code incorrect", "Wrong PIN"], "هذا ليس رمز التفعيل المستعمل على هذا الجهاز": ["Ce n’est pas la clé utilisée sur cet appareil", "This is not the key used on this device"], "أدخلي 4 أرقام متطابقة": ["Saisissez 4 chiffres identiques deux fois", "Enter the same 4 digits twice"], "تم تغيير الرمز": ["Code modifié", "PIN changed"], "الرمز الحالي غير صحيح": ["Code actuel incorrect", "Current PIN is wrong"], "تم تغيير رمز PIN 🔑": ["Code PIN modifié 🔑", "PIN changed 🔑"], "الحقل فارغ": ["Champ vide", "The field is empty"], "تمت الإضافة 🌸": ["Ajouté 🌸", "Added 🌸"], "هل تريدين الحذف؟": ["Supprimer cet élément ?", "Delete this item?"], "تم الحذف": ["Supprimé", "Deleted"], "تم التحديث": ["Mis à jour", "Updated"], "تم تغيير الثيم 🎨": ["Thème modifié 🎨", "Theme changed 🎨"], "الرمز الحالي": ["Code actuel", "Current PIN"], "الرمز الجديد": ["Nouveau code", "New PIN"], "تأكيد الرمز الجديد": ["Confirmer le nouveau code", "Confirm new PIN"], "حفظ": ["Enregistrer", "Save"], "تم تجهيز النسخة الاحتياطية 💾": ["Sauvegarde prête 💾", "Backup ready 💾"], "سيتم استبدال كل البيانات الحالية بالنسخة المختارة. متابعة؟": ["Toutes les données actuelles seront remplacées. Continuer ?", "All current data will be replaced. Continue?"], "تمت استعادة بياناتكِ بنجاح ✅": ["Données restaurées ✅", "Data restored ✅"], "⚠️ الملف غير صالح": ["⚠️ Fichier non valide", "⚠️ Invalid file"], "تم الحفظ ✓": ["Enregistré ✓", "Saved ✓"]};
+const QUOTES_ALL = {ar:QUOTES, fr:["Chaque matin est une nouvelle chance de devenir celle que vous rêvez d’être", "Un petit pas aujourd’hui vaut mieux qu’un grand plan reporté", "Vous êtes plus forte que vous ne le pensez", "Organisez votre journée avec amour, votre cœur s’apaisera", "Le progrès compte plus que la perfection", "Offrez-vous la douceur que vous offrez aux autres", "Vos rêves méritent votre temps", "Commencez avec ce que vous pouvez, le chemin s’élargira", "Votre calme est une force", "Ne comparez pas votre fleur au jardin des autres", "Aujourd’hui est une page blanche, écrivez-y ce qui vous rend heureuse", "La réussite est une habitude qui se construit jour après jour", "Le repos fait partie de la réussite", "Ce que vous semez avec patience portera ses fruits", "Soyez fière de tout ce que vous avez surmonté", "Un peu chaque jour fait beaucoup", "Votre sourire ouvre une belle journée", "Choisissez ce qui vous apporte la paix", "Vous méritez une vie ordonnée et un cœur serein", "Le courage, c’est essayer encore une fois", "Concentrez-vous sur ce que vous pouvez changer", "Chaque tâche accomplie est un cadeau à vous-même", "Votre lumière ne faiblit pas quand vous éclairez les autres", "Allez doucement, les belles choses poussent en silence", "Osez dire non quand il le faut", "La gratitude transforme ce que vous avez en assez", "Votre voix intérieure mérite d’être douce", "Apprenez une petite chose aujourd’hui", "Il n’y a pas de mal à recommencer", "Terminez la journée en paix, vous avez fait de votre mieux"], en:["Every morning is a new chance to become who you dream of being", "A small step today beats a postponed plan", "You are stronger than you think", "Plan your day with love and your heart will feel calm", "Progress matters more than perfection", "Give yourself the kindness you give others", "Your dreams deserve your time", "Start with what you can and the path will widen", "Your calm is strength", "Don’t compare your flower to another’s garden", "Today is a blank page, fill it with what makes you happy", "Achievement is a habit built day by day", "Rest is part of success, not its enemy", "What you plant with patience will bloom", "Be proud of everything you have overcome", "Little and often makes a lot", "Your smile starts a beautiful day", "Choose what brings you peace", "You deserve an organised life and a calm heart", "Courage is trying once more", "Focus on what you can change", "Every finished task is a gift to your future self", "Your light does not fade when you light others", "Slow down, beautiful things grow quietly", "Say no when you need to", "Gratitude turns what you have into enough", "Your inner voice deserves to be kind", "Learn one small thing today", "It is okay to start again", "End your day content, you did your best"]};
+let lang = 'ar';
+try { const l = localStorage.getItem('planner-lang'); if (Object.keys(LANGS).includes(l)) lang = l; } catch(e){}
+function t(text, vars){
+  const row = lang !== 'ar' && Object.prototype.hasOwnProperty.call(I18N, text) ? I18N[text] : null;
+  let out = row ? row[lang === 'fr' ? 0 : 1] : text;
+  for (const k in vars || {}) out = out.split('{'+k+'}').join(vars[k]);
+  return out;
+}
+function applyLang(){
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.title = t('مخططي اليومي');
+  $('[data-act=settings]').setAttribute('aria-label', t('الإعدادات'));
+  $('header [data-act=lock]').setAttribute('aria-label', t('قفل'));
+}
+const langButtons = () => `<div class="langs" dir="ltr">${Object.entries(LANGS).map(([k,n]) => `<button type="button" class="${k===lang?'on':''}" data-act="lang" data-id="${k}" lang="${k}">${n}</button>`).join('')}</div>`;
+
 /* ---------- أدوات ---------- */
 const $ = s => document.querySelector(s);
 const isObj = x => x !== null && typeof x === 'object' && !Array.isArray(x);
@@ -166,11 +191,11 @@ const parse = s => { const [y,m,d] = String(s).split('-').map(Number); return ne
 const today = () => { const d = new Date(); d.setHours(12,0,0,0); return d; };
 const addDays = (d,n) => { const x = new Date(d); x.setDate(x.getDate()+n); return x; };
 const diffDays = (a,b) => Math.round((a-b)/864e5);
-const fmt = (d,o) => new Intl.DateTimeFormat('ar-u-nu-latn', o || {day:'numeric',month:'long',year:'numeric'}).format(d);
+const fmt = (d,o) => new Intl.DateTimeFormat({ar:'ar-u-nu-latn',fr:'fr-FR',en:'en-GB'}[lang], o || {day:'numeric',month:'long',year:'numeric'}).format(d);
 const weekStart = d => addDays(d, -((d.getDay()+1) % 7));
 const pct = (a,b) => b > 0 ? Math.round(a/b*100) : 0;
 const bar = (p,over) => `<div class="bar ${over?'over':''}"><i style="width:${Math.max(0,Math.min(100,p))}%"></i></div>`;
-const money = n => num(n).toLocaleString('en-US',{maximumFractionDigits:2}) + ' ' + esc(S.settings.currency);
+const money = n => num(n).toLocaleString('en-US',{maximumFractionDigits:2}) + ' ' + esc(lang !== 'ar' && S.settings.currency === 'د.ج' ? 'DA' : S.settings.currency);
 
 /* ---------- البيانات ---------- */
 function defaults(){
@@ -202,13 +227,13 @@ function normalize(raw){
 function read(k){ try { return JSON.parse(localStorage.getItem(k)); } catch(e){ return null; } }
 function write(k,v){
   try { localStorage.setItem(k, JSON.stringify(v)); return true; }
-  catch(e){ toast('⚠️ تعذّر الحفظ: التخزين ممتلئ أو محظور في المتصفح'); return false; }
+  catch(e){ toast(t('⚠️ تعذّر الحفظ: التخزين ممتلئ أو محظور في المتصفح')); return false; }
 }
 let S = normalize(read(DATA_KEY));
 let toastTimer, saveTimer;
 function toast(msg){
-  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
-  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+  const box = $('#toast'); box.textContent = t(msg); box.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => box.classList.remove('show'), 2200);
 }
 function save(msg){ if (write(DATA_KEY,S) && msg) toast(msg); }
 const get = path => path.split('.').reduce((o,k) => o == null ? undefined : o[k], S);
@@ -225,14 +250,14 @@ const input = (path,attrs='') => `<input data-bind="${esc(path)}" value="${esc(g
 const area = (path,ph='') => `<textarea data-bind="${esc(path)}" placeholder="${ph}">${esc(get(path))}</textarea>`;
 const check = (path,label) => `<input type="checkbox" data-bind="${esc(path)}" aria-label="${esc(label)}" ${get(path)?'checked':''}>`;
 const card = (title,body,cls='') => `<section class="card ${cls}">${title?`<h2>${title}</h2>`:''}${body}</section>`;
-const del = (path,id) => `<button type="button" class="icon no-print" data-act="del" data-path="${esc(path)}" data-id="${esc(id)}" aria-label="حذف">✕</button>`;
+const del = (path,id) => `<button type="button" class="icon no-print" data-act="del" data-path="${esc(path)}" data-id="${esc(id)}" aria-label="${t('حذف')}">✕</button>`;
 const empty = t => `<p class="empty">${t}</p>`;
-const form = (name,inner,attrs='') => `<form class="stack" data-form="${name}" ${attrs}>${inner}<button class="primary">＋ إضافة</button></form>`;
-const dateBar = (label,unit) => `<div class="datebar no-print"><button data-act="move" data-unit="${unit}" data-n="-1" aria-label="السابق">❯</button><b>${label}</b><button data-act="move" data-unit="${unit}" data-n="1" aria-label="التالي">❮</button></div>`;
+const form = (name,inner,attrs='') => `<form class="stack" data-form="${name}" ${attrs}>${inner}<button class="primary">${t('＋ إضافة')}</button></form>`;
+const dateBar = (label,unit) => `<div class="datebar no-print"><button data-act="move" data-unit="${unit}" data-n="-1" aria-label="${t('السابق')}">${lang==='ar'?'❯':'❮'}</button><b>${label}</b><button data-act="move" data-unit="${unit}" data-n="1" aria-label="${t('التالي')}">${lang==='ar'?'❮':'❯'}</button></div>`;
 function checkList(path, hint){
   const items = arr(get(path));
-  return (items.length ? items.map((x,i) => `<div class="row">${check(`${path}.${i}.done`,x.text)}<span class="grow ${x.done?'done':''}">${esc(x.text)}</span>${del(path,x.id)}</div>`).join('') : empty('القائمة فارغة، أضيفي أول عنصر 🌸'))
-    + form('simple', `<input name="text" placeholder="${hint}" required maxlength="200">`, `data-path="${path}"`);
+  return (items.length ? items.map((x,i) => `<div class="row">${check(`${path}.${i}.done`,x.text)}<span class="grow ${x.done?'done':''}">${esc(x.text)}</span>${del(path,x.id)}</div>`).join('') : empty(t('القائمة فارغة، أضيفي أول عنصر 🌸')))
+    + form('simple', `<input name="text" placeholder="${t(hint)}" required maxlength="200">`, `data-path="${path}"`);
 }
 
 /* ---------- الصفحات ---------- */
@@ -243,54 +268,54 @@ const pages = {
 today(){
   const k = key(dayCur), p = 'days.'+k;
   const tasks = arr(get(p+'.tasks'));
-  const quote = QUOTES[((Math.floor(Date.UTC(dayCur.getFullYear(),dayCur.getMonth(),dayCur.getDate())/864e5) % 30)+30) % 30];
+  const quote = QUOTES_ALL[lang][((Math.floor(Date.UTC(dayCur.getFullYear(),dayCur.getMonth(),dayCur.getDate())/864e5) % 30)+30) % 30];
   const long = fmt(dayCur,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
   let hours = '';
-  for (let h=6; h<=22; h++) hours += `<div class="row hour"><span>${h%12||12}:00 ${h<12?'ص':'م'}</span>${input(`${p}.hours.h${h}`,`aria-label="الساعة ${h}"`)}</div>`;
-  return dateBar(long + (k===key(today())?' · اليوم':''),'day') + `<div class="print-only"><h2>مخططي اليومي — ${long}</h2></div><div class="grid">`
+  for (let h=6; h<=22; h++) hours += `<div class="row hour"><span>${lang==='ar' ? `${h%12||12}:00 ${h<12?'ص':'م'}` : pad(h)+':00'}</span>${input(`${p}.hours.h${h}`,`aria-label="${t('الساعة {h}',{h})}"`)}</div>`;
+  return dateBar(long + (k===key(today())?t(' · اليوم'):''),'day') + `<div class="print-only"><h2>${t('مخططي اليومي')} — ${long}</h2></div><div class="grid">`
   + card('', `<small>❀</small>${quote}`, 'quote wide')
-  + card('✅ مهام اليوم', (tasks.length ? tasks.map((t,i) => {
-      const pr = (num(t.pri)|0) % 3, names = ['عادي','مهم','عاجل'];
-      return `<div class="row">${check(`${p}.tasks.${i}.done`,t.text)}<span class="grow ${t.done?'done':''}">${esc(t.text)}</span><button class="dot p${pr}" data-act="pri" data-id="${esc(t.id)}" aria-label="الأهمية: ${names[pr]}" title="${names[pr]}"></button>${del(p+'.tasks',t.id)}</div>`;
-    }).join('') : empty('لا مهام بعد')) + form('task','<input name="text" placeholder="مهمة جديدة…" required maxlength="200">')
-    + '<p class="muted no-print">اضغطي النقطة لتغيير الأهمية: ذهبي عادي · وردي مهم · أحمر عاجل</p>')
-  + card('⏰ جدول الساعات', hours)
-  + card('😴 تتبع النوم', `<div class="cols"><label class="f">وقت النوم${input(p+'.sleep','type="time"')}</label><label class="f">وقت الاستيقاظ${input(p+'.wake','type="time"')}</label></div><p class="big" data-calc="sleep"></p>`)
-  + card('🍓 وجبات اليوم', `<div class="stack">${[['b','فطور'],['l','غداء'],['d','عشاء'],['s','سناك']].map(([m,n]) => `<label class="f">${n}${input(`${p}.meals.${m}`)}</label>`).join('')}</div>`)
-  + card('💗 ممتنة اليوم لـ', `<div class="stack">${[0,1,2].map(i => input(`${p}.grat.g${i}`,`placeholder="${i+1}." aria-label="امتنان ${i+1}"`)).join('')}</div>`)
-  + `<button class="primary wide no-print" data-act="print">🖨️ طباعة أو حفظ كـ PDF</button></div>`;
+  + card(t('✅ مهام اليوم'), (tasks.length ? tasks.map((task,i) => {
+      const pr = (num(task.pri)|0) % 3, names = ['عادي','مهم','عاجل'].map(x => t(x));
+      return `<div class="row">${check(`${p}.tasks.${i}.done`,task.text)}<span class="grow ${task.done?'done':''}">${esc(task.text)}</span><button class="dot p${pr}" data-act="pri" data-id="${esc(task.id)}" aria-label="${t('الأهمية: {p}',{p:names[pr]})}" title="${names[pr]}"></button>${del(p+'.tasks',task.id)}</div>`;
+    }).join('') : empty(t('لا مهام بعد'))) + form('task',`<input name="text" placeholder="${t('مهمة جديدة…')}" required maxlength="200">`)
+    + `<p class="muted no-print">${t('اضغطي النقطة لتغيير الأهمية: ذهبي عادي · وردي مهم · أحمر عاجل')}</p>`)
+  + card(t('⏰ جدول الساعات'), hours)
+  + card(t('😴 تتبع النوم'), `<div class="cols"><label class="f">${t('وقت النوم')}${input(p+'.sleep','type="time"')}</label><label class="f">${t('وقت الاستيقاظ')}${input(p+'.wake','type="time"')}</label></div><p class="big" data-calc="sleep"></p>`)
+  + card(t('🍓 وجبات اليوم'), `<div class="stack">${[['b','فطور'],['l','غداء'],['d','عشاء'],['s','سناك']].map(([m,n]) => `<label class="f">${t(n)}${input(`${p}.meals.${m}`)}</label>`).join('')}</div>`)
+  + card(t('💗 ممتنة اليوم لـ'), `<div class="stack">${[0,1,2].map(i => input(`${p}.grat.g${i}`,`placeholder="${i+1}." aria-label="${t('امتنان {n}',{n:i+1})}"`)).join('')}</div>`)
+  + `<button class="primary wide no-print" data-act="print">${t('🖨️ طباعة أو حفظ كـ PDF')}</button></div>`;
 },
 
 week(){
   const k = key(weekCur), p = 'weeks.'+k;
   return dateBar(`${fmt(weekCur,{day:'numeric',month:'short'})} – ${fmt(addDays(weekCur,6),{day:'numeric',month:'short',year:'numeric'})}`,'week') + '<div class="grid">'
-  + card('🛒 قائمة التسوق', checkList(p+'.shop','غرض للشراء…'))
-  + card('🪞 مراجعة الأسبوع', `<h3>🏆 أفضل إنجازات الأسبوع</h3>${area(p+'.best')}<h3>🧗 تحديات واجهتني</h3>${area(p+'.hard')}<h3>🌱 كيف سأطور من نفسي الأسبوع القادم</h3>${area(p+'.grow')}`)
-  + card('🥗 خطة الوجبات', `<div class="row muted"><span style="width:62px"></span><span class="grow">غداء</span><span class="grow">عشاء</span></div>`
-    + DAY_NAMES.map((n,i) => `<div class="row"><b style="width:62px;flex:none;font-size:13px">${n}</b>${input(`${p}.meals.d${i}.l`,`aria-label="غداء ${n}"`)}${input(`${p}.meals.d${i}.d`,`aria-label="عشاء ${n}"`)}</div>`).join(''))
-  + card('🏃‍♀️ تتبع الرياضة', DAY_NAMES.map((n,i) => `<div class="row">${check(`${p}.sport.d${i}.on`,n)}<span style="width:62px;flex:none">${n}</span>${input(`${p}.sport.d${i}.note`,'placeholder="التمرين / المدة"')}</div>`).join('') + '<p class="big" data-calc="sport"></p>')
+  + card(t('🛒 قائمة التسوق'), checkList(p+'.shop','غرض للشراء…'))
+  + card(t('🪞 مراجعة الأسبوع'), `<h3>${t('🏆 أفضل إنجازات الأسبوع')}</h3>${area(p+'.best')}<h3>${t('🧗 تحديات واجهتني')}</h3>${area(p+'.hard')}<h3>${t('🌱 كيف سأطور من نفسي الأسبوع القادم')}</h3>${area(p+'.grow')}`)
+  + card(t('🥗 خطة الوجبات'), `<div class="row muted"><span class="dayname" style="width:62px"></span><span class="grow">${t('غداء')}</span><span class="grow">${t('عشاء')}</span></div>`
+    + DAY_NAMES.map((n,i) => `<div class="row"><b class="dayname" style="width:62px;flex:none;font-size:13px">${t(n)}</b>${input(`${p}.meals.d${i}.l`,`aria-label="${t('غداء {d}',{d:t(n)})}"`)}${input(`${p}.meals.d${i}.d`,`aria-label="${t('عشاء {d}',{d:t(n)})}"`)}</div>`).join(''))
+  + card(t('🏃‍♀️ تتبع الرياضة'), DAY_NAMES.map((n,i) => `<div class="row">${check(`${p}.sport.d${i}.on`,t(n))}<span class="dayname" style="width:62px;flex:none">${t(n)}</span>${input(`${p}.sport.d${i}.note`,`placeholder="${t('التمرين / المدة')}"`)}</div>`).join('') + '<p class="big" data-calc="sport"></p>')
   + '</div>';
 },
 
 month(){
   const ym = key(monthCur).slice(0,7), p = 'months.'+ym;
   const total = new Date(monthCur.getFullYear(), monthCur.getMonth()+1, 0).getDate();
-  const t = today();
+  const now = today();
   const events = arr(S.events).filter(e => e.date).map(e => {
     let next = parse(e.date);
-    if (e.yearly){ next.setFullYear(t.getFullYear()); if (next < t) next.setFullYear(t.getFullYear()+1); }
+    if (e.yearly){ next.setFullYear(now.getFullYear()); if (next < now) next.setFullYear(now.getFullYear()+1); }
     return {...e, next};
-  }).sort((a,b) => (a.next<t) - (b.next<t) || a.next - b.next);
+  }).sort((a,b) => (a.next<now) - (b.next<now) || a.next - b.next);
   const bills = [...arr(S.bills)].sort((a,b) => !!a.paid - !!b.paid || String(a.due).localeCompare(String(b.due)));
   return dateBar(fmt(monthCur,{month:'long',year:'numeric'}),'month') + '<div class="grid">'
-  + card('🎯 تحدي الشهر', `${input(p+'.challenge','placeholder="اسم التحدي، مثلاً: قراءة 10 صفحات"')}<h3>اضغطي على اليوم الذي أنجزتِه</h3><div class="days">`
+  + card(t('🎯 تحدي الشهر'), `${input(p+'.challenge',`placeholder="${t('اسم التحدي، مثلاً: قراءة 10 صفحات')}"`)}<h3>${t('اضغطي على اليوم الذي أنجزتِه')}</h3><div class="days">`
     + Array.from({length:total},(_,i) => { const on = get(`${p}.done.d${i+1}`); return `<button class="${on?'on':''}" data-act="day" data-n="${i+1}" aria-pressed="${!!on}">${i+1}</button>`; }).join('')
     + '</div><div data-calc="challenge"></div>')
-  + card('📝 مراجعة الشهر', `<h3>ملخص الشهر</h3>${area(p+'.summary')}<h3>أهم الدروس</h3>${area(p+'.lessons')}<h3>الأهداف المحققة</h3>${area(p+'.wins')}`)
-  + card('🎂 المناسبات وأعياد الميلاد', (events.length ? events.map(e => { const n = diffDays(e.next,t); return `<div class="row item"><span class="grow"><b>${esc(e.title)}</b><br><span class="muted">${fmt(e.next)} · ${n===0?'اليوم 🎉':n>0?'باقي '+n+' يوم':'انتهت'}${e.yearly?' · سنوي':''}</span></span>${del('events',e.id)}</div>`; }).join('') : empty('لا مناسبات بعد'))
-    + form('event','<input name="title" placeholder="المناسبة" required maxlength="100"><input name="date" type="date" required aria-label="التاريخ"><label class="row"><input type="checkbox" name="yearly"> تتكرر كل سنة</label>'))
-  + card('🧾 الفواتير والأقساط', (bills.length ? bills.map(b => { const late = !b.paid && b.due && parse(b.due) < t; return `<div class="row item"><span class="grow"><b>${esc(b.name)}</b> — ${money(b.amount)}<br><span class="muted ${late?'over-text':''}">الاستحقاق: ${b.due?fmt(parse(b.due)):'—'} ${late?'⚠️ متأخرة':''}</span></span><button data-act="toggle" data-path="bills" data-id="${esc(b.id)}" data-key="paid">${b.paid?'✅ مدفوعة':'⏳ غير مدفوعة'}</button>${del('bills',b.id)}</div>`; }).join('') : empty('لا فواتير بعد'))
-    + form('bill','<input name="name" placeholder="اسم الفاتورة" required maxlength="100"><input name="amount" type="number" min="0.01" step="any" inputmode="decimal" placeholder="المبلغ" required><label class="f">تاريخ الاستحقاق<input name="due" type="date" required></label>'))
+  + card(t('📝 مراجعة الشهر'), `<h3>${t('ملخص الشهر')}</h3>${area(p+'.summary')}<h3>${t('أهم الدروس')}</h3>${area(p+'.lessons')}<h3>${t('الأهداف المحققة')}</h3>${area(p+'.wins')}`)
+  + card(t('🎂 المناسبات وأعياد الميلاد'), (events.length ? events.map(e => { const n = diffDays(e.next,now); return `<div class="row item"><span class="grow"><b>${esc(e.title)}</b><br><span class="muted">${fmt(e.next)} · ${n===0?t('اليوم 🎉'):n>0?t('باقي {n} يوم',{n}):t('انتهت')}${e.yearly?t(' · سنوي'):''}</span></span>${del('events',e.id)}</div>`; }).join('') : empty(t('لا مناسبات بعد')))
+    + form('event',`<input name="title" placeholder="${t('المناسبة')}" required maxlength="100"><input name="date" type="date" required aria-label="${t('التاريخ')}"><label class="row"><input type="checkbox" name="yearly"> ${t('تتكرر كل سنة')}</label>`))
+  + card(t('🧾 الفواتير والأقساط'), (bills.length ? bills.map(b => { const late = !b.paid && b.due && parse(b.due) < now; return `<div class="row item"><span class="grow"><b>${esc(b.name)}</b> — ${money(b.amount)}<br><span class="muted ${late?'over-text':''}">${t('الاستحقاق:')} ${b.due?fmt(parse(b.due)):'—'} ${late?t('⚠️ متأخرة'):''}</span></span><button data-act="toggle" data-path="bills" data-id="${esc(b.id)}" data-key="paid">${t(b.paid?'✅ مدفوعة':'⏳ غير مدفوعة')}</button>${del('bills',b.id)}</div>`; }).join('') : empty(t('لا فواتير بعد')))
+    + form('bill',`<input name="name" placeholder="${t('اسم الفاتورة')}" required maxlength="100"><input name="amount" type="number" min="0.01" step="any" inputmode="decimal" placeholder="${t('المبلغ')}" required><label class="f">${t('تاريخ الاستحقاق')}<input name="due" type="date" required></label>`))
   + '</div>';
 },
 
@@ -298,37 +323,37 @@ budget(){
   const ym = key(monthCur).slice(0,7);
   const exps = arr(S.expenses).filter(e => String(e.date).startsWith(ym)).sort((a,b) => String(b.date).localeCompare(String(a.date)));
   const defDate = ym === key(today()).slice(0,7) ? key(today()) : ym+'-01';
-  const debtBlock = (type,title) => { const ds = arr(S.debts).filter(d => d.type===type); return `<h3>${title} — المتبقي: ${money(ds.filter(d=>!d.paid).reduce((s,d)=>s+num(d.amount),0))}</h3>` + (ds.length ? ds.map(d => `<div class="row item"><span class="grow ${d.paid?'done':''}">${esc(d.name)} — ${money(d.amount)}</span><button data-act="toggle" data-path="debts" data-id="${esc(d.id)}" data-key="paid">${d.paid?'✅ مسدد':'⏳ غير مسدد'}</button>${del('debts',d.id)}</div>`).join('') : empty('لا يوجد')); };
+  const debtBlock = (type,title) => { const ds = arr(S.debts).filter(d => d.type===type); return `<h3>${t(title)} — ${t('المتبقي: {m}',{m:money(ds.filter(d=>!d.paid).reduce((s,d)=>s+num(d.amount),0))})}</h3>` + (ds.length ? ds.map(d => `<div class="row item"><span class="grow ${d.paid?'done':''}">${esc(d.name)} — ${money(d.amount)}</span><button data-act="toggle" data-path="debts" data-id="${esc(d.id)}" data-key="paid">${t(d.paid?'✅ مسدد':'⏳ غير مسدد')}</button>${del('debts',d.id)}</div>`).join('') : empty(t('لا يوجد'))); };
   return dateBar(fmt(monthCur,{month:'long',year:'numeric'}),'month') + '<div class="grid">'
-  + card('👛 فئات المصاريف', Object.entries(CATS).map(([c,n]) => `<div class="item"><div class="row"><b class="grow">${n}</b><span style="width:130px">${input('limits.'+c,'type="number" min="0" step="any" inputmode="decimal" placeholder="الحد الأقصى" aria-label="الحد الأقصى"')}</span></div><div data-calc="cat" data-cat="${c}"></div></div>`).join('') + '<p class="big" data-calc="total"></p>')
-  + card('➕ مصروف جديد', form('expense', `<select name="cat" aria-label="الفئة">${Object.entries(CATS).map(([c,n])=>`<option value="${c}">${n}</option>`).join('')}</select><input name="amount" type="number" min="0.01" step="any" inputmode="decimal" placeholder="المبلغ" required><input name="note" placeholder="ملاحظة (اختياري)" maxlength="100"><input name="date" type="date" value="${defDate}" required aria-label="التاريخ">`)
-    + '<h3>مصاريف هذا الشهر</h3>' + (exps.length ? exps.map(e => `<div class="row item"><span class="grow">${CATS[e.cat]||CATS.other} · ${money(e.amount)}<br><span class="muted">${fmt(parse(e.date))} ${esc(e.note)}</span></span>${del('expenses',e.id)}</div>`).join('') : empty('لا مصاريف مسجلة')))
-  + card('🐷 هدف الادخار', `<div class="stack">${input('saving.name','placeholder="اسم الهدف"')}<div class="cols"><label class="f">المبلغ المطلوب${input('saving.target','type="number" min="0" step="any" inputmode="decimal"')}</label><label class="f">المدخر حالياً${input('saving.saved','type="number" min="0" step="any" inputmode="decimal"')}</label></div></div><div data-calc="saving"></div>`)
-  + card('🤝 الديون والمدفوعات', debtBlock('mine','ديون لي') + debtBlock('owe','ديون عليّ') + '<h3>تسجيل دين</h3>' + form('debt','<select name="type" aria-label="نوع الدين"><option value="mine">دين لي</option><option value="owe">دين عليّ</option></select><input name="name" placeholder="الاسم" required maxlength="100"><input name="amount" type="number" min="0.01" step="any" inputmode="decimal" placeholder="المبلغ" required>'))
+  + card(t('👛 فئات المصاريف'), Object.entries(CATS).map(([c,n]) => `<div class="item"><div class="row"><b class="grow">${t(n)}</b><span style="width:130px">${input('limits.'+c,`type="number" min="0" step="any" inputmode="decimal" placeholder="${t('الحد الأقصى')}" aria-label="${t('الحد الأقصى')}"`)}</span></div><div data-calc="cat" data-cat="${c}"></div></div>`).join('') + '<p class="big" data-calc="total"></p>')
+  + card(t('➕ مصروف جديد'), form('expense', `<select name="cat" aria-label="${t('الفئة')}">${Object.entries(CATS).map(([c,n])=>`<option value="${c}">${t(n)}</option>`).join('')}</select><input name="amount" type="number" min="0.01" step="any" inputmode="decimal" placeholder="${t('المبلغ')}" required><input name="note" placeholder="${t('ملاحظة (اختياري)')}" maxlength="100"><input name="date" type="date" value="${defDate}" required aria-label="${t('التاريخ')}">`)
+    + `<h3>${t('مصاريف هذا الشهر')}</h3>` + (exps.length ? exps.map(e => `<div class="row item"><span class="grow">${t(CATS[e.cat]||CATS.other)} · ${money(e.amount)}<br><span class="muted">${fmt(parse(e.date))} ${esc(e.note)}</span></span>${del('expenses',e.id)}</div>`).join('') : empty(t('لا مصاريف مسجلة'))))
+  + card(t('🐷 هدف الادخار'), `<div class="stack">${input('saving.name',`placeholder="${t('اسم الهدف')}"`)}<div class="cols"><label class="f">${t('المبلغ المطلوب')}${input('saving.target','type="number" min="0" step="any" inputmode="decimal"')}</label><label class="f">${t('المدخر حالياً')}${input('saving.saved','type="number" min="0" step="any" inputmode="decimal"')}</label></div></div><div data-calc="saving"></div>`)
+  + card(t('🤝 الديون والمدفوعات'), debtBlock('mine','ديون لي') + debtBlock('owe','ديون عليّ') + `<h3>${t('تسجيل دين')}</h3>` + form('debt',`<select name="type" aria-label="${t('نوع الدين')}"><option value="mine">${t('دين لي')}</option><option value="owe">${t('دين عليّ')}</option></select><input name="name" placeholder="${t('الاسم')}" required maxlength="100"><input name="amount" type="number" min="0.01" step="any" inputmode="decimal" placeholder="${t('المبلغ')}" required>`))
   + '</div>';
 },
 
 more(){
   const subs = {goals:'🌟 أهداف السنة',care:'🧖‍♀️ العناية',read:'📚 قراءة ودراسة',lists:'💡 قوائم وأفكار',backup:'💾 النسخ الاحتياطي'};
-  const chips = (obj,cur,act) => `<div class="chips">${Object.entries(obj).map(([k,n]) => `<button class="${k===cur?'on':''}" data-act="${act}" data-id="${k}">${n}</button>`).join('')}</div>`;
+  const chips = (obj,cur,act) => `<div class="chips">${Object.entries(obj).map(([k,n]) => `<button class="${k===cur?'on':''}" data-act="${act}" data-id="${k}">${t(n)}</button>`).join('')}</div>`;
   let body = '';
   if (sub==='goals'){
     const goals = arr(S.goals);
-    body = card('🌟 هدف جديد', form('goal','<input name="text" placeholder="هدف تحلمين بتحقيقه هذه السنة" required maxlength="200">'), 'wide')
-    + goals.map((g,i) => { const st = arr(g.steps), p = pct(st.filter(x=>x.done).length, st.length); return card('', `<div class="row"><h2 class="grow">${esc(g.title)} <span class="muted">${esc(g.year)}</span></h2>${del('goals',g.id)}</div>${bar(p)}<p class="muted">الإنجاز: ${p}%</p>` + checkList(`goals.${i}.steps`,'خطوة صغيرة…')); }).join('');
+    body = card(t('🌟 هدف جديد'), form('goal',`<input name="text" placeholder="${t('هدف تحلمين بتحقيقه هذه السنة')}" required maxlength="200">`), 'wide')
+    + goals.map((g,i) => { const st = arr(g.steps), p = pct(st.filter(x=>x.done).length, st.length); return card('', `<div class="row"><h2 class="grow">${esc(g.title)} <span class="muted">${esc(g.year)}</span></h2>${del('goals',g.id)}</div>${bar(p)}<p class="muted">${t('الإنجاز: {p}%',{p})}</p>` + checkList(`goals.${i}.steps`,'خطوة صغيرة…')); }).join('');
   }
   if (sub==='care'){
     const k = key(today());
-    const routine = (part,title) => `<h3>${title}</h3>` + arr(S.routine[part]).map(r => `<div class="row">${check(`days.${k}.care.${r.id}`,r.text)}<span class="grow">${esc(r.text)}</span>${del('routine.'+part,r.id)}</div>`).join('') + form('simple','<input name="text" placeholder="خطوة جديدة للروتين…" required maxlength="100">',`data-path="routine.${part}"`);
-    body = card('🧴 روتين البشرة والشعر', `<p class="muted">علامات ${fmt(today())} — تبدأ من جديد كل يوم</p>` + routine('am','☀️ صباحاً') + routine('pm','🌙 مساءً'))
-    + card('🌸 متتبع الدورة الشهرية', `<div class="stack"><label class="f">تاريخ بداية آخر دورة${input('cycle.start',`type="date" max="${k}"`)}</label><label class="f">طول الدورة المعتاد (بالأيام)${input('cycle.len','type="number" min="15" max="60" inputmode="numeric"')}</label></div><div data-calc="cycle"></div><p class="muted">التاريخ تقديري فقط، ولا يُعتمد عليه لمنع الحمل أو للتشخيص.</p>`);
+    const routine = (part,title) => `<h3>${t(title)}</h3>` + arr(S.routine[part]).map(r => `<div class="row">${check(`days.${k}.care.${r.id}`,/^(am|pm)[123]$/.test(r.id) ? t(r.text) : r.text)}<span class="grow">${esc(/^(am|pm)[123]$/.test(r.id) ? t(r.text) : r.text)}</span>${del('routine.'+part,r.id)}</div>`).join('') + form('simple',`<input name="text" placeholder="${t('خطوة جديدة للروتين…')}" required maxlength="100">`,`data-path="routine.${part}"`);
+    body = card(t('🧴 روتين البشرة والشعر'), `<p class="muted">${t('علامات {d} — تبدأ من جديد كل يوم',{d:fmt(today())})}</p>` + routine('am','☀️ صباحاً') + routine('pm','🌙 مساءً'))
+    + card(t('🌸 متتبع الدورة الشهرية'), `<div class="stack"><label class="f">${t('تاريخ بداية آخر دورة')}${input('cycle.start',`type="date" max="${k}"`)}</label><label class="f">${t('طول الدورة المعتاد (بالأيام)')}${input('cycle.len','type="number" min="15" max="60" inputmode="numeric"')}</label></div><div data-calc="cycle"></div><p class="muted">${t('التاريخ تقديري فقط، ولا يُعتمد عليه لمنع الحمل أو للتشخيص.')}</p>`);
   }
   if (sub==='read'){
     const books = arr(S.books), study = arr(S.study);
-    body = card('📚 كتبي', (books.length ? books.map((b,i) => `<div class="item stack"><div class="row"><b class="grow">${esc(b.title)}</b>${del('books',b.id)}</div><div class="cols"><select data-bind="books.${i}.status" aria-label="الحالة">${['أرغب بقراءته','أقرأه','مكتمل'].map(s=>`<option ${b.status===s?'selected':''}>${s}</option>`).join('')}</select>${input(`books.${i}.progress`,'type="number" min="0" max="100" inputmode="numeric" placeholder="التقدم %" aria-label="التقدم بالمئة"')}</div><div data-calc="book" data-i="${i}"></div></div>`).join('') : empty('رفّ كتبكِ ينتظر أول كتاب'))
-      + form('book','<input name="title" placeholder="اسم الكتاب" required maxlength="150">'))
-    + card('🎓 جدول المراجعة والدراسة', (study.length ? study.map((s,i) => `<div class="row item">${check(`study.${i}.done`,s.subject)}<span class="grow ${s.done?'done':''}"><b>${esc(s.subject)}</b><br><span class="muted">${esc(s.day)} ${esc(s.time)} ${esc(s.topic)}</span></span>${del('study',s.id)}</div>`).join('') : empty('لا مراجعات مجدولة'))
-      + form('study',`<input name="subject" placeholder="المادة" required maxlength="100"><input name="topic" placeholder="الدرس / المطلوب" maxlength="150"><div class="cols"><select name="day" aria-label="اليوم">${DAY_NAMES.map(d=>`<option>${d}</option>`).join('')}</select><input name="time" type="time" aria-label="الوقت"></div>`));
+    body = card(t('📚 كتبي'), (books.length ? books.map((b,i) => `<div class="item stack"><div class="row"><b class="grow">${esc(b.title)}</b>${del('books',b.id)}</div><div class="cols"><select data-bind="books.${i}.status" aria-label="${t('الحالة')}">${['أرغب بقراءته','أقرأه','مكتمل'].map(s=>`<option value="${s}" ${b.status===s?'selected':''}>${t(s)}</option>`).join('')}</select>${input(`books.${i}.progress`,`type="number" min="0" max="100" inputmode="numeric" placeholder="${t('التقدم %')}" aria-label="${t('التقدم بالمئة')}"`)}</div><div data-calc="book" data-i="${i}"></div></div>`).join('') : empty(t('رفّ كتبكِ ينتظر أول كتاب')))
+      + form('book',`<input name="title" placeholder="${t('اسم الكتاب')}" required maxlength="150">`))
+    + card(t('🎓 جدول المراجعة والدراسة'), (study.length ? study.map((s,i) => `<div class="row item">${check(`study.${i}.done`,s.subject)}<span class="grow ${s.done?'done':''}"><b>${esc(s.subject)}</b><br><span class="muted">${esc(t(s.day))} ${esc(s.time)} ${esc(s.topic)}</span></span>${del('study',s.id)}</div>`).join('') : empty(t('لا مراجعات مجدولة')))
+      + form('study',`<input name="subject" placeholder="${t('المادة')}" required maxlength="100"><input name="topic" placeholder="${t('الدرس / المطلوب')}" maxlength="150"><div class="cols"><select name="day" aria-label="${t('اليوم')}">${DAY_NAMES.map(d=>`<option value="${d}">${t(d)}</option>`).join('')}</select><input name="time" type="time" aria-label="${t('الوقت')}"></div>`));
   }
   if (sub==='lists'){
     const names = {wish:'🎁 الأمنيات',movies:'🎬 أفلام ومسلسلات',ideas:'💡 أفكار مشاريع'};
@@ -340,7 +365,7 @@ more(){
 };
 
 function backupCard(){
-  return card('💾 النسخ الاحتياطي', `<div class="stack"><p class="muted">بياناتكِ محفوظة في هذا المتصفح فقط. خذي نسخة احتياطية بانتظام، وقبل تغيير الهاتف.</p><button class="primary" data-act="export">⬇️ تصدير بياناتي (حفظ نسخة احتياطية)</button><button data-act="import">⬆️ استعادة البيانات</button><input type="file" id="file" accept=".json,application/json" hidden></div>`, 'wide');
+  return card(t('💾 النسخ الاحتياطي'), `<div class="stack"><p class="muted">${t('بياناتكِ محفوظة في هذا المتصفح فقط. خذي نسخة احتياطية بانتظام، وقبل تغيير الهاتف.')}</p><button class="primary" data-act="export">${t('⬇️ تصدير بياناتي (حفظ نسخة احتياطية)')}</button><button data-act="import">${t('⬆️ استعادة البيانات')}</button><input type="file" id="file" accept=".json,application/json" hidden></div>`, 'wide');
 }
 
 /* القيم المحسوبة: تتحدث أثناء الكتابة دون إعادة رسم الصفحة */
@@ -348,72 +373,74 @@ const spent = c => { const ym = key(monthCur).slice(0,7); return arr(S.expenses)
 const calcs = {
   sleep(){
     const d = get('days.'+key(dayCur)) || {};
-    if (!d.sleep || !d.wake) return 'أدخلي الوقتين لحساب نومكِ';
+    if (!d.sleep || !d.wake) return t('أدخلي الوقتين لحساب نومكِ');
     const mins = t => { const [h,m] = String(t).split(':').map(Number); return h*60+m; };
     const n = (mins(d.wake) - mins(d.sleep) + 1440) % 1440;
-    return `🌙 ${Math.floor(n/60)} ساعة و ${n%60} دقيقة`;
+    return t('🌙 {h} ساعة و {m} دقيقة',{h:Math.floor(n/60), m:n%60});
   },
-  sport(){ const s = get('weeks.'+key(weekCur)+'.sport') || {}; return `أيام التمرين: ${Object.values(s).filter(x=>x && x.on).length} / 7`; },
+  sport(){ const s = get('weeks.'+key(weekCur)+'.sport') || {}; return t('أيام التمرين: {n} / 7',{n:Object.values(s).filter(x=>x && x.on).length}); },
   challenge(){
     const total = new Date(monthCur.getFullYear(), monthCur.getMonth()+1, 0).getDate();
     const done = Object.entries(get('months.'+key(monthCur).slice(0,7)+'.done') || {}).filter(([k,v]) => v && num(k.slice(1)) <= total).length;
-    return bar(pct(done,total)) + `<p class="big">${pct(done,total)}% <span class="muted">(${done} من ${total} يوماً)</span></p>`;
+    return bar(pct(done,total)) + `<p class="big">${pct(done,total)}% <span class="muted">${t('({done} من {total} يوماً)',{done,total})}</span></p>`;
   },
   cat(el){
     const c = el.dataset.cat, s = spent(c), raw = S.limits[c], lim = num(raw), has = raw !== undefined && raw !== '';
     const over = has && s > lim;
-    return bar(has ? (lim > 0 ? s/lim*100 : (s>0?100:0)) : 0, over) + `<p class="muted ${over?'over-text':''}">${over?'⚠️ تجاوزتِ الحد! ':''}المصروف ${money(s)}${has?' من '+money(lim)+(over?'':' · المتبقي '+money(lim-s)):' · لم يُحدد حد'}</p>`;
+    return bar(has ? (lim > 0 ? s/lim*100 : (s>0?100:0)) : 0, over) + `<p class="muted ${over?'over-text':''}">${over?t('⚠️ تجاوزتِ الحد! '):''}${t('المصروف {m}',{m:money(s)})}${has?t(' من {m}',{m:money(lim)})+(over?'':t(' · المتبقي {m}',{m:money(lim-s)})):t(' · لم يُحدد حد')}</p>`;
   },
-  total(){ return `مجموع الشهر: ${money(spent())}`; },
+  total(){ return t('مجموع الشهر: {m}',{m:money(spent())}); },
   saving(){
-    const t = num(S.saving.target), s = num(S.saving.saved), p = pct(s,t);
-    return bar(p) + `<p class="big">${p}%</p><p class="muted">${t>0 ? (s>=t ? '🎉 مبروك! حققتِ هدفكِ' : 'المتبقي: '+money(t-s)) : 'حددي المبلغ المطلوب'}</p>`;
+    const goal = num(S.saving.target), s = num(S.saving.saved), p = pct(s,goal);
+    return bar(p) + `<p class="big">${p}%</p><p class="muted">${goal>0 ? (s>=goal ? t('🎉 مبروك! حققتِ هدفكِ') : t('المتبقي: {m}',{m:money(goal-s)})) : t('حددي المبلغ المطلوب')}</p>`;
   },
   cycle(){
     const c = S.cycle, len = Math.round(num(c.len));
-    if (!c.start) return empty('أدخلي تاريخ بداية آخر دورة');
-    if (len < 15 || len > 60) return empty('أدخلي طول دورة بين 15 و 60 يوماً');
-    const start = parse(c.start), t = today();
-    if (start > t) return empty('تاريخ البداية لا يمكن أن يكون في المستقبل');
-    const expected = addDays(start,len), late = diffDays(t,expected);
-    let next = expected; while (next < t) next = addDays(next,len);
-    const n = diffDays(next,t);
-    return `<h3>الدورة القادمة تقريباً</h3><p class="big">${fmt(next)}</p><p class="big">${n===0?'متوقعة اليوم':'باقي '+n+' يوم'}</p>`
-      + (late > 0 ? `<p class="muted">كان الموعد المتوقع بعد آخر تاريخ مسجل ${fmt(expected)}. إن بدأت دورة جديدة فحدّثي التاريخ، وإن تأخرت فراجعي طبيبة.</p>` : '');
+    if (!c.start) return empty(t('أدخلي تاريخ بداية آخر دورة'));
+    if (len < 15 || len > 60) return empty(t('أدخلي طول دورة بين 15 و 60 يوماً'));
+    const start = parse(c.start), now = today();
+    if (start > now) return empty(t('تاريخ البداية لا يمكن أن يكون في المستقبل'));
+    const expected = addDays(start,len), late = diffDays(now,expected);
+    let next = expected; while (next < now) next = addDays(next,len);
+    const n = diffDays(next,now);
+    return `<h3>${t('الدورة القادمة تقريباً')}</h3><p class="big">${fmt(next)}</p><p class="big">${n===0?t('متوقعة اليوم'):t('باقي {n} يوم',{n})}</p>`
+      + (late > 0 ? `<p class="muted">${t('كان الموعد المتوقع بعد آخر تاريخ مسجل {d}. إن بدأت دورة جديدة فحدّثي التاريخ، وإن تأخرت فراجعي طبيبة.',{d:fmt(expected)})}</p>` : '');
   },
   book(el){ const b = S.books[el.dataset.i] || {}; return bar(b.status==='مكتمل' ? 100 : num(b.progress)); }
 };
 function refresh(){ document.querySelectorAll('[data-calc]').forEach(el => el.innerHTML = calcs[el.dataset.calc](el)); }
 
 function render(){
+  applyLang();
   document.documentElement.dataset.theme = S.settings.theme;
   $('meta[name=theme-color]').content = THEMES[S.settings.theme][2];
   if ($('#app').hidden) return;
-  $('#title').textContent = S.settings.name ? `مخطط ${S.settings.name} 🌸` : 'مخططي 🌸';
+  $('#title').textContent = (S.settings.name ? t('مخطط {name}',{name:S.settings.name}) : t('مخططي')) + ' 🌸';
   $('#main').innerHTML = pages[tab]();
-  $('#nav').innerHTML = Object.entries(TABS).map(([k,[i,n]]) => `<button class="${k===tab?'on':''}" data-act="tab" data-id="${k}"><span>${i}</span>${n}</button>`).join('');
+  $('#nav').innerHTML = Object.entries(TABS).map(([k,[i,n]]) => `<button class="${k===tab?'on':''}" data-act="tab" data-id="${k}"><span>${i}</span>${t(n)}</button>`).join('');
   refresh();
 }
 
 /* ---------- الإعدادات ---------- */
-function openModal(html){ $('#modal').innerHTML = `<div class="box card">${html}<button data-act="close">إغلاق</button></div>`; $('#modal').hidden = false; }
+function openModal(html){ $('#modal').innerHTML = `<div class="box card">${html}<button data-act="close">${t('إغلاق')}</button></div>`; $('#modal').hidden = false; }
 function closeModal(){ $('#modal').hidden = true; $('#modal').innerHTML = ''; }
 function settings(){
-  openModal(`<h2>⚙️ الإعدادات</h2><div class="cols themes">${Object.entries(THEMES).map(([k,[n,c]]) => `<button class="${k===S.settings.theme?'on':''}" data-act="theme" data-id="${k}"><i style="background:${c}"></i>${n}</button>`).join('')}</div>
-  <label class="f">اسمكِ${input('settings.name','maxlength="30"')}</label><label class="f">رمز العملة${input('settings.currency','maxlength="8"')}</label>
-  <button data-act="changepin">🔑 تغيير رمز PIN</button><button data-act="gobackup">💾 النسخ الاحتياطي</button>`);
+  openModal(`<h2>${t('⚙️ الإعدادات')}</h2><p class="muted">🌐 ${t('اللغة')}</p>${langButtons()}<div class="cols themes">${Object.entries(THEMES).map(([k,[n,c]]) => `<button class="${k===S.settings.theme?'on':''}" data-act="theme" data-id="${k}"><i style="background:${c}"></i>${t(n)}</button>`).join('')}</div>
+  <label class="f">${t('اسمكِ')}${input('settings.name','maxlength="30"')}</label><label class="f">${t('رمز العملة')}${input('settings.currency','maxlength="8"')}</label>
+  <button data-act="changepin">${t('🔑 تغيير رمز PIN')}</button><button data-act="gobackup">${t('💾 النسخ الاحتياطي')}</button>`);
 }
 
 /* ---------- القفل ---------- */
 /* بصمة بسيطة حتى لا يُحفظ الرمز كنص واضح (ليست تشفيراً قوياً) */
 function hash(s){ let h = 2166136261; for (const c of 'planner:'+s){ h ^= c.codePointAt(0); h = Math.imul(h,16777619); } return (h>>>0).toString(36); }
 const latin = s => String(s).replace(/[٠-٩]/g, d => d.charCodeAt(0)-1632).replace(/[۰-۹]/g, d => d.charCodeAt(0)-1776);
-const pinField = (name,ph) => `<input name="${name}" type="password" inputmode="numeric" maxlength="4" placeholder="${ph}" autocomplete="off" required style="text-align:center;letter-spacing:4px">`;
-let tries = 0, blockedUntil = 0;
+const pinField = (name,ph) => `<input name="${name}" type="password" inputmode="numeric" maxlength="4" placeholder="${t(ph)}" autocomplete="off" required style="text-align:center;letter-spacing:4px">`;
+let tries = 0, blockedUntil = 0, lockMode = 'activate';
 function showLock(mode){
   const auth = read(AUTH_KEY);
   mode = mode || (auth && auth.pin ? 'pin' : 'activate');
-  const keyField = '<input name="license" placeholder="رمز التفعيل (License Key)" autocomplete="off" autocapitalize="characters" dir="ltr" required style="text-align:center">';
+  lockMode = mode; applyLang();
+  const keyField = `<input name="license" placeholder="${t('رمز التفعيل (License Key)')}" autocomplete="off" autocapitalize="characters" dir="ltr" required style="text-align:center">`;
   const views = {
     activate:['أهلاً بكِ في مخططكِ','فعّلي نسختكِ وأنشئي رمزكِ السري', keyField + pinField('pin','رمز PIN جديد (4 أرقام)') + pinField('pin2','تأكيد الرمز'),'تفعيل ✨'],
     pin:['مرحباً بعودتكِ','أدخلي رمز PIN الخاص بكِ', pinField('pin','● ● ● ●'),'دخول'],
@@ -423,7 +450,7 @@ function showLock(mode){
   $('#app').hidden = true; closeModal();
   $('#main').innerHTML = '';
   $('#lock').hidden = false;
-  $('#lock').innerHTML = `<div class="box card"><div class="flower">🌸</div><h2>${title}</h2><p class="muted">${text}</p><form class="stack" data-form="${mode}">${fields}<p class="error" id="err" role="alert"></p><button class="primary">${btn}</button></form>${mode==='pin'?'<button data-act="forgot">نسيتِ الرمز؟</button>':''}${mode==='reset'?'<button data-act="backlock">رجوع</button>':''}</div>`;
+  $('#lock').innerHTML = `<div class="box card">${langButtons()}<div class="flower">🌸</div><h2>${t(title)}</h2><p class="muted">${t(text)}</p><form class="stack" data-form="${mode}">${fields}<p class="error" id="err" role="alert"></p><button class="primary">${t(btn)}</button></form>${mode==='pin'?`<button data-act="forgot">${t('نسيتِ الرمز؟')}</button>`:''}${mode==='reset'?`<button data-act="backlock">${t('رجوع')}</button>`:''}</div>`;
 }
 function unlock(){
   tries = 0; $('#lock').hidden = true; $('#lock').innerHTML = ''; $('#app').hidden = false;
@@ -441,7 +468,7 @@ const forms = {
   },
   pin(f){
     const wait = Math.ceil((blockedUntil - Date.now())/1000);
-    if (wait > 0) return err(`انتظري ${wait} ثانية ثم حاولي`);
+    if (wait > 0) return err(t('انتظري {n} ثانية ثم حاولي',{n:wait}));
     const auth = read(AUTH_KEY);
     if (auth && hash(latin(f.pin)) === auth.pin) return unlock();
     if (++tries >= 5){ tries = 0; blockedUntil = Date.now()+30000; return err('محاولات كثيرة، انتظري 30 ثانية'); }
@@ -469,7 +496,7 @@ const forms = {
   book(f){ add('books', {title:f.title.trim(), status:'أرغب بقراءته', progress:''}); },
   study(f){ add('study', {subject:f.subject.trim(), topic:f.topic.trim(), day:f.day, time:f.time, done:false}); }
 };
-function err(m){ const e = $('#err'); if (e) e.textContent = m; }
+function err(m){ const e = $('#err'); if (e) e.textContent = t(m); }
 function add(path,item){
   if (['text','title','name','subject'].some(k => k in item && !item[k])) return toast('الحقل فارغ');
   list(path).push({id:uid(), ...item});
@@ -478,6 +505,12 @@ function add(path,item){
 
 /* ---------- الأزرار ---------- */
 const acts = {
+  lang(b){
+    lang = b.dataset.id;
+    try { localStorage.setItem('planner-lang', lang); } catch(e){}
+    $('#toast').classList.remove('show');
+    if ($('#app').hidden) showLock(lockMode); else { render(); settings(); }
+  },
   tab(b){ tab = b.dataset.id; render(); scrollTo(0,0); },
   sub(b){ sub = b.dataset.id; render(); },
   listtab(b){ listTab = b.dataset.id; render(); },
@@ -489,7 +522,7 @@ const acts = {
     render();
   },
   del(b){
-    if (!confirm('هل تريدين الحذف؟')) return;
+    if (!confirm(t('هل تريدين الحذف؟'))) return;
     const l = list(b.dataset.path), i = l.findIndex(x => x.id === b.dataset.id);
     if (i > -1) l.splice(i,1);
     save('تم الحذف'); render();
@@ -510,7 +543,7 @@ const acts = {
   settings(){ settings(); },
   close(){ closeModal(); render(); },
   theme(b){ S.settings.theme = b.dataset.id; save('تم تغيير الثيم 🎨'); render(); settings(); },
-  changepin(){ openModal(`<h2>🔑 تغيير رمز PIN</h2><form class="stack" data-form="newpin">${pinField('old','الرمز الحالي')}${pinField('pin','الرمز الجديد')}${pinField('pin2','تأكيد الرمز الجديد')}<p class="error" id="err" role="alert"></p><button class="primary">حفظ</button></form>`); },
+  changepin(){ openModal(`<h2>${t('🔑 تغيير رمز PIN')}</h2><form class="stack" data-form="newpin">${pinField('old','الرمز الحالي')}${pinField('pin','الرمز الجديد')}${pinField('pin2','تأكيد الرمز الجديد')}<p class="error" id="err" role="alert"></p><button class="primary">${t('حفظ')}</button></form>`); },
   gobackup(){ closeModal(); tab = 'more'; sub = 'backup'; render(); },
   lock(){ showLock('pin'); },
   forgot(){ showLock('reset'); },
@@ -530,7 +563,7 @@ async function restore(file){
   try {
     const json = JSON.parse(await file.text());
     if (!json || json.app !== 'digital-planner' || !isObj(json.data)) throw new Error('bad');
-    if (!confirm('سيتم استبدال كل البيانات الحالية بالنسخة المختارة. متابعة؟')) return;
+    if (!confirm(t('سيتم استبدال كل البيانات الحالية بالنسخة المختارة. متابعة؟'))) return;
     const next = normalize(json.data);
     if (!write(DATA_KEY,next)) return;
     S = next; render(); toast('تمت استعادة بياناتكِ بنجاح ✅');
