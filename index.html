@@ -22,7 +22,7 @@
 [data-theme="mocha"]{--bg:#f7f2ee;--card:#fffdfb;--soft:#eee3da;--line:#e0cfc2;--main:#7a5543;--accent:#bc9a82;--text:#3d2c23;--muted:#7d6a5e;--shadow:0 8px 24px rgba(0,0,0,.08)}
 [data-theme="night"]{--bg:#1c1824;--card:#292334;--soft:#383046;--line:#463c57;--main:#8d66b8;--accent:#d4a9c4;--text:#f3edf8;--muted:#b6abc4;--shadow:0 8px 24px rgba(0,0,0,.08)}
 [data-theme="night"]{color-scheme:dark}
-[data-theme="night"] :is(header h1,.card h2,.big,nav button.on){color:#d9c2f5}
+[data-theme="night"] :is(header h1,.card h2,summary,.big,nav button.on){color:#d9c2f5}
 [data-theme="night"] :is(.error,.over-text){color:#ff8a80}
 [data-theme="navy"]{--bg:#f4f5fa;--card:#ffffff;--soft:#e4e8f4;--line:#cfd6ea;--main:#2f4576;--accent:#c5a253;--text:#202a44;--muted:#626a83;--shadow:0 8px 24px rgba(0,0,0,.08)}
 [data-theme="coral"]{--bg:#fff4f3;--card:#ffffff;--soft:#ffe2e1;--line:#f7cccb;--main:#c2474a;--accent:#f28c82;--text:#4a2a2b;--muted:#89605f;--shadow:0 8px 24px rgba(0,0,0,.08)}
@@ -299,7 +299,7 @@ today(){
       return `<div class="row">${check(`${p}.tasks.${i}.done`,task.text)}<span class="grow ${task.done?'done':''}">${esc(task.text)}</span><button class="dot p${pr}" data-act="pri" data-id="${esc(task.id)}" aria-label="${t('الأهمية: {p}',{p:names[pr]})}" title="${names[pr]}"></button>${del(p+'.tasks',task.id)}</div>`;
     }).join('') : empty(t('لا مهام بعد'))) + form('task',`<input name="text" placeholder="${t('مهمة جديدة…')}" required maxlength="200">`)
     + `<p class="muted no-print">${t('اضغطي النقطة لتغيير الأهمية: ذهبي عادي · وردي مهم · أحمر عاجل')}</p>`)
-  + card(t('⏰ جدول الساعات'), hours)
+  + `<section class="card"><details data-fold="hours" ${openFolds.has('hours')?'open':''}><summary>${t('⏰ جدول الساعات')}</summary>${hours}</details></section>`
   + card(t('😴 تتبع النوم'), `<div class="cols"><label class="f">${t('وقت النوم')}${input(p+'.sleep','type="time"')}</label><label class="f">${t('وقت الاستيقاظ')}${input(p+'.wake','type="time"')}</label></div><p class="big" data-calc="sleep"></p>`)
   + card(t('🍓 وجبات اليوم'), `<div class="stack">${[['b','فطور'],['l','غداء'],['d','عشاء'],['s','سناك']].map(([m,n]) => `<label class="f">${t(n)}${input(`${p}.meals.${m}`)}</label>`).join('')}</div>`)
   + card(t('💗 ممتنة اليوم لـ'), `<div class="stack">${[0,1,2].map(i => input(`${p}.grat.g${i}`,`placeholder="${i+1}." aria-label="${t('امتنان {n}',{n:i+1})}"`)).join('')}</div>`)
